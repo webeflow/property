@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROPERTY — Luxury Real Estate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --accent: #60a5fa;
+            --bg: #ffffff;
+            --bg-secondary: #f0f5ff;
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --card-bg: #ffffff;
+            --card-border: #e2e8f0;
+            --overlay: rgba(15, 23, 42, 0.6);
+            --shine: rgba(255,255,255,0.15);
+            --glow: rgba(59,130,246,0.3);
+        }
+
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-dark: #60a5fa;
+            --primary-light: #93c5fd;
+            --accent: #1d4ed8;
+            --bg: #0a0f1a;
+            --bg-secondary: #0f1729;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --card-bg: #111827;
+            --card-border: #1e293b;
+            --overlay: rgba(0, 0, 0, 0.7);
+            --shine: rgba(255,255,255,0.05);
+            --glow: rgba(59,130,246,0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        /* Shine Animation */
+        @keyframes shine {
+            0% { transform: translateX(-100%) skewX(-15deg); }
+            100% { transform: translateX(300%) skewX(-15deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px var(--glow), 0 0 40px var(--glow); }
+            50% { box-shadow: 0 0 30px var(--glow), 0 0 60px var(--glow); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .animate-slide-up { animation: slideUp 0.8s ease-out forwards; }
+        .animate-fade-in { animation: fadeIn 1s ease-out forwards; }
+
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--shine), transparent);
+            animation: shine 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .block-card {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .block-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            transition: height 0.4s ease;
+        }
+
+        .block-card:hover::before {
+            height: 100%;
+        }
+
+        .block-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px -15px var(--glow);
+        }
+
+        .property-card {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .property-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 25px 60px -15px var(--glow), 0 0 0 1px var(--primary);
+        }
+
+        .property-card:hover .property-img {
+            transform: scale(1.1);
+        }
+
+        .property-img {
+            transition: transform 0.7s ease;
+        }
+
+        .hero-bg {
+            background-image: url('https://i.pinimg.com/1200x/a1/e3/cc/a1e3cca7ab56464731c9c2958ef3ed90.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(26, 86, 219, 0.5) 50%, rgba(15, 23, 42, 0.85) 100%);
+        }
+
+        [data-theme="dark"] .hero-overlay {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(26, 86, 219, 0.3) 50%, rgba(0, 0, 0, 0.9) 100%);
+        }
+
+        .luxury-border {
+            border: 2px solid var(--card-border);
+            position: relative;
+        }
+
+        .luxury-border::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 1px solid var(--card-border);
+            pointer-events: none;
+        }
+
+        .btn-luxury {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 14px 32px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-luxury::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shine 3s ease-in-out infinite;
+        }
+
+        .btn-luxury:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px -10px var(--glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            padding: 14px 32px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px -10px var(--glow);
+        }
+
+        .floating-btn {
+            position: fixed;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1) translateY(-3px);
+        }
+
+        .whatsapp-btn {
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+        }
+
+        .call-btn {
+            bottom: 100px;
+            right: 30px;
+            background: var(--primary);
+        }
+
+        .map-btn {
+            bottom: 170px;
+            right: 30px;
+            background: #ea4335;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 30px var(--glow);
+            transform: scale(1.05);
+        }
+
+        .ticker-wrap {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+        }
+
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .nav-glass {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-scrolled {
+            background: var(--card-bg) !important;
+            border-bottom: 2px solid var(--card-border) !important;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] .nav-scrolled {
+            background: rgba(10, 15, 26, 0.95) !important;
+        }
+
+        .stat-block {
+            border: 2px solid var(--card-border);
+            background: var(--card-bg);
+            padding: 32px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-block::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .stat-block:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-block:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px -10px var(--glow);
+        }
+
+        .confidential-bar {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #fff;
+        }
+
+        .grid-pattern {
+            background-image: 
+                linear-gradient(var(--card-border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--card-border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.3;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 250px;
+            right: 30px;
+            z-index: 2000;
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px -15px var(--glow);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="nav-glass fixed top-0 left-0 right-0 z-50 h-20">
+        <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
+                    <span class="text-white font-black text-lg">P</span>
+                </div>
+                <span class="text-white font-bold text-xl tracking-wider" style="text-shadow: 0 2px 10px rgba(0,0,0,0.3);">PROPERTY</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-white/90 hover:text-white text-sm font-medium tracking-wide transition-colors">HOME</a>
+                <a href="#properties" class="text-white/90 hover:text-white text-sm font-medium tracking-wide transition-colors">PROPERTIES</a>
+                <a href="#about" class="text-white/90 hover:text-white text-sm font-medium tracking-wide transition-colors">ABOUT</a>
+                <a href="#services" class="text-white/90 hover:text-white text-sm font-medium tracking-wide transition-colors">SERVICES</a>
+                <a href="#gallery" class="text-white/90 hover:text-white text-sm font-medium tracking-wide transition-colors">GALLERY</a>
+                <a href="#contact" class="text-white/90 hover:text-white text-sm font-medium tracking-wide transition-colors">CONTACT</a>
+            </div>
+            <div class="hidden md:block">
+                <button class="btn-luxury" onclick="scrollToSection('contact')">GET IN TOUCH</button>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-white" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8">
+        <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-white">
+            <i data-lucide="x" class="w-7 h-7"></i>
+        </button>
+        <a href="#home" onclick="toggleMobileMenu()" class="text-white text-2xl font-semibold tracking-wider hover:text-blue-400 transition-colors">HOME</a>
+        <a href="#properties" onclick="toggleMobileMenu()" class="text-white text-2xl font-semibold tracking-wider hover:text-blue-400 transition-colors">PROPERTIES</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="text-white text-2xl font-semibold tracking-wider hover:text-blue-400 transition-colors">ABOUT</a>
+        <a href="#services" onclick="toggleMobileMenu()" class="text-white text-2xl font-semibold tracking-wider hover:text-blue-400 transition-colors">SERVICES</a>
+        <a href="#gallery" onclick="toggleMobileMenu()" class="text-white text-2xl font-semibold tracking-wider hover:text-blue-400 transition-colors">GALLERY</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="text-white text-2xl font-semibold tracking-wider hover:text-blue-400 transition-colors">CONTACT</a>
+        <button class="btn-luxury mt-4" onclick="toggleMobileMenu(); scrollToSection('contact')">GET IN TOUCH</button>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-bg min-h-screen relative flex items-center">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="absolute inset-0 grid-pattern"></div>
+        <!-- Decorative blocks -->
+        <div class="absolute top-20 left-10 w-32 h-32 border-2 border-white/10 hidden lg:block"></div>
+        <div class="absolute bottom-32 right-20 w-48 h-48 border-2 border-white/10 hidden lg:block"></div>
+        <div class="absolute top-1/3 right-1/4 w-2 h-2 bg-blue-400 rounded-full hidden lg:block" style="animation: float 3s ease-in-out infinite;"></div>
+        <div class="absolute bottom-1/3 left-1/4 w-3 h-3 bg-blue-300 rounded-full hidden lg:block" style="animation: float 4s ease-in-out infinite 1s;"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 py-32 w-full">
+            <div class="max-w-3xl">
+                <div class="inline-block px-4 py-2 border border-white/20 mb-8 animate-fade-in">
+                    <span class="text-blue-300 text-xs font-semibold tracking-[0.3em] uppercase">Premium Real Estate</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] tracking-tight mb-8 animate-slide-up">
+                    Discover Your <br>
+                    <span class="bg-gradient-to-r from-blue-400 to-blue-200 bg-clip-text text-transparent">Dream Property</span>
+                </h1>
+                <p class="text-white/70 text-lg md:text-xl leading-relaxed mb-12 max-w-xl animate-slide-up" style="animation-delay: 0.2s;">
+                    Where luxury meets lifestyle. We curate the finest properties for those who demand nothing but excellence.
+                </p>
+                <div class="flex flex-wrap gap-4 animate-slide-up" style="animation-delay: 0.4s;">
+                    <button class="btn-luxury" onclick="scrollToSection('properties')">EXPLORE PROPERTIES</button>
+                    <button class="btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.3);" onmouseover="this.style.background='#fff'; this.style.color='#0f172a';" onmouseout="this.style.background='transparent'; this.style.color='#fff';" onclick="scrollToSection('about')">LEARN MORE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" style="animation: float 2s ease-in-out infinite;">
+            <span class="text-white/40 text-xs tracking-[0.3em] uppercase">Scroll</span>
+            <div class="w-px h-8 bg-gradient-to-b from-white/40 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- CONFIDENTIAL TICKER -->
+    <div class="confidential-bar py-3 overflow-hidden">
+        <div class="ticker-wrap">
+            <div class="ticker">
+                <span class="inline-flex items-center gap-8 text-xs font-semibold tracking-[0.2em] uppercase">
+                    <span>★ CONFIDENTIAL — All Information Shared Is Strictly Private & Secure</span>
+                    <span>★ PREMIUM PROPERTIES ONLY</span>
+                    <span>★ EXCLUSIVE CLIENTELE</span>
+                    <span>★ YOUR PRIVACY IS OUR PRIORITY</span>
+                    <span>★ CONFIDENTIAL — All Information Shared Is Strictly Private & Secure</span>
+                    <span>★ PREMIUM PROPERTIES ONLY</span>
+                    <span>★ EXCLUSIVE CLIENTELE</span>
+                    <span>★ YOUR PRIVACY IS OUR PRIORITY</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATS SECTION -->
+    <section class="py-20 relative" style="background: var(--bg-secondary);">
+        <div class="absolute inset-0 grid-pattern"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="stat-block section-hidden">
+                    <div class="text-3xl md:text-4xl font-black mb-2" style="color: var(--primary);">500+</div>
+                    <div class="text-xs font-semibold tracking-[0.2em] uppercase" style="color: var(--text-secondary);">Properties Sold</div>
+                </div>
+                <div class="stat-block section-hidden" style="transition-delay: 0.1s;">
+                    <div class="text-3xl md:text-4xl font-black mb-2" style="color: var(--primary);">15+</div>
+                    <div class="text-xs font-semibold tracking-[0.2em] uppercase" style="color: var(--text-secondary);">Years Experience</div>
+                </div>
+                <div class="stat-block section-hidden" style="transition-delay: 0.2s;">
+                    <div class="text-3xl md:text-4xl font-black mb-2" style="color: var(--primary);">98%</div>
+                    <div class="text-xs font-semibold tracking-[0.2em] uppercase" style="color: var(--text-secondary);">Client Satisfaction</div>
+                </div>
+                <div class="stat-block section-hidden" style="transition-delay: 0.3s;">
+                    <div class="text-3xl md:text-4xl font-black mb-2" style="color: var(--primary);">50+</div>
+                    <div class="text-xs font-semibold tracking-[0.2em] uppercase" style="color: var(--text-secondary);">Expert Agents</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PROPERTIES -->
+    <section id="properties" class="py-24 relative" style="background: var(--bg);">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 section-hidden">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase" style="color: var(--primary);">Our Portfolio</span>
+                <h2 class="text-3xl md:text-5xl font-black mt-4 mb-6 tracking-tight" style="color: var(--text);">Featured Properties</h2>
+                <div class="w-20 h-1 mx-auto" style="background: linear-gradient(90deg, var(--primary), var(--accent));"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Property 1 -->
+                <div class="property-card section-hidden shine-effect">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://i.pinimg.com/1200x/e6/31/68/e6316840a271261b1708888a6d293aad.jpg" alt="Luxury Villa" class="property-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1 bg-blue-600 text-white text-xs font-bold tracking-wider uppercase">Featured</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2" style="color: var(--text);">Grand Luxury Villa</h3>
+                        <div class="flex items-center gap-2 mb-4" style="color: var(--text-secondary);">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span class="text-sm">DHA Phase 6, Lahore</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4" style="border-top: 1px solid var(--card-border);">
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="bed-double" class="w-4 h-4"></i>
+                                <span>5 Beds</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="bath" class="w-4 h-4"></i>
+                                <span>6 Baths</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="maximize" class="w-4 h-4"></i>
+                                <span>1 Kanal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 2 -->
+                <div class="property-card section-hidden shine-effect" style="transition-delay: 0.1s;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://i.pinimg.com/736x/26/2b/a5/262ba5a2e8446a5b0ae657d4c99773d0.jpg" alt="Modern Residence" class="property-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1 bg-blue-600 text-white text-xs font-bold tracking-wider uppercase">Premium</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2" style="color: var(--text);">Modern Executive Residence</h3>
+                        <div class="flex items-center gap-2 mb-4" style="color: var(--text-secondary);">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span class="text-sm">Bahria Town, Islamabad</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4" style="border-top: 1px solid var(--card-border);">
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="bed-double" class="w-4 h-4"></i>
+                                <span>6 Beds</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="bath" class="w-4 h-4"></i>
+                                <span>7 Baths</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="maximize" class="w-4 h-4"></i>
+                                <span>2 Kanal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 3 -->
+                <div class="property-card section-hidden shine-effect" style="transition-delay: 0.2s;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://i.pinimg.com/736x/3b/5d/f0/3b5df0a3bf88edd2fa44cc9f05380699.jpg" alt="Penthouse" class="property-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1 bg-blue-600 text-white text-xs font-bold tracking-wider uppercase">Exclusive</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2" style="color: var(--text);">Skyline Penthouse Suite</h3>
+                        <div class="flex items-center gap-2 mb-4" style="color: var(--text-secondary);">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span class="text-sm">Clifton, Karachi</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4" style="border-top: 1px solid var(--card-border);">
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="bed-double" class="w-4 h-4"></i>
+                                <span>4 Beds</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="bath" class="w-4 h-4"></i>
+                                <span>5 Baths</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="maximize" class="w-4 h-4"></i>
+                                <span>4500 sqft</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 4 -->
+                <div class="property-card section-hidden shine-effect">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://i.pinimg.com/736x/a8/96/0c/a8960ce405ea9ef18ad01a6a40c81fdb.jpg" alt="Estate" class="property-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1 bg-blue-600 text-white text-xs font-bold tracking-wider uppercase">New</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2" style="color: var(--text);">Royal Garden Estate</h3>
+                        <div class="flex items-center gap-2 mb-4" style="color: var(--text-secondary);">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span class="text-sm">DHA Phase 8, Lahore</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4" style="border-top: 1px solid var(--card-border);">
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="bed-double" class="w-4 h-4"></i>
+                                <span>7 Beds</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="bath" class="w-4 h-4"></i>
+                                <span>8 Baths</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="maximize" class="w-4 h-4"></i>
+                                <span>4 Kanal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 5 -->
+                <div class="property-card section-hidden shine-effect" style="transition-delay: 0.1s;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://i.pinimg.com/1200x/73/66/bc/7366bc0ad30ddf69299039c13b9737f4.jpg" alt="Farmhouse" class="property-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1 bg-blue-600 text-white text-xs font-bold tracking-wider uppercase">Luxury</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2" style="color: var(--text);">Lavish Farmhouse</h3>
+                        <div class="flex items-center gap-2 mb-4" style="color: var(--text-secondary);">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span class="text-sm">Chak Shahzad, Islamabad</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4" style="border-top: 1px solid var(--card-border);">
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="bed-double" class="w-4 h-4"></i>
+                                <span>8 Beds</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="bath" class="w-4 h-4"></i>
+                                <span>9 Baths</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="maximize" class="w-4 h-4"></i>
+                                <span>10 Kanal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 6 -->
+                <div class="property-card section-hidden shine-effect" style="transition-delay: 0.2s;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://i.pinimg.com/1200x/fc/82/bf/fc82bfd0e4375169b63f7fc08690922d.jpg" alt="Apartment" class="property-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1 bg-blue-600 text-white text-xs font-bold tracking-wider uppercase">Hot</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2" style="color: var(--text);">Ultra-Modern Apartment</h3>
+                        <div class="flex items-center gap-2 mb-4" style="color: var(--text-secondary);">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span class="text-sm">Gulberg III, Lahore</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4" style="border-top: 1px solid var(--card-border);">
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="bed-double" class="w-4 h-4"></i>
+                                <span>3 Beds</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="bath" class="w-4 h-4"></i>
+                                <span>4 Baths</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-sm" style="color: var(--text-secondary);">
+                                <i data-lucide="maximize" class="w-4 h-4"></i>
+                                <span>3200 sqft</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 relative" style="background: var(--bg-secondary);">
+        <div class="absolute inset-0 grid-pattern"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="section-hidden">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <div class="overflow-hidden border-2" style="border-color: var(--card-border);">
+                                <img src="https://i.pinimg.com/736x/75/af/1f/75af1ff1953ecb94d0ad8290d847cfcc.jpg" alt="About 1" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <div class="overflow-hidden border-2" style="border-color: var(--card-border);">
+                                <img src="https://i.pinimg.com/736x/a3/26/ea/a326ea43ad2ba80a590b2018ac5f74b7.jpg" alt="About 2" class="w-full h-64 object-cover hover:scale-105 transition-transform duration-700">
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <div class="overflow-hidden border-2" style="border-color: var(--card-border);">
+                                <img src="https://i.pinimg.com/1200x/55/ab/a1/55aba1491fd45fdec4694879bb48304e.jpg" alt="About 3" class="w-full h-64 object-cover hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <div class="overflow-hidden border-2" style="border-color: var(--card-border);">
+                                <img src="https://i.pinimg.com/1200x/ed/9c/ad/ed9cad26889ff2781706e74eb47ac398.jpg" alt="About 4" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-700">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-hidden" style="transition-delay: 0.2s;">
+                    <span class="text-xs font-semibold tracking-[0.3em] uppercase" style="color: var(--primary);">About Us</span>
+                    <h2 class="text-3xl md:text-4xl font-black mt-4 mb-6 tracking-tight" style="color: var(--text);">Redefining Luxury Real Estate</h2>
+                    <div class="w-16 h-1 mb-8" style="background: linear-gradient(90deg, var(--primary), var(--accent));"></div>
+                    <p class="text-lg leading-relaxed mb-6" style="color: var(--text-secondary);">
+                        At <strong style="color: var(--text);">PROPERTY</strong>, we don't just sell real estate — we deliver lifestyles. With over 15 years of expertise in Pakistan's premium property market, we have established ourselves as the trusted name for discerning buyers and investors.
+                    </p>
+                    <p class="text-lg leading-relaxed mb-8" style="color: var(--text-secondary);">
+                        Our team of seasoned professionals ensures every transaction is handled with utmost confidentiality, integrity, and precision. From DHA to Bahria Town, from Islamabad to Karachi — we cover the finest addresses.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--bg); border: 2px solid var(--card-border);">
+                                <i data-lucide="shield-check" class="w-5 h-5" style="color: var(--primary);"></i>
+                            </div>
+                            <span class="text-sm font-semibold" style="color: var(--text);">Verified Properties</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--bg); border: 2px solid var(--card-border);">
+                                <i data-lucide="lock" class="w-5 h-5" style="color: var(--primary);"></i>
+                            </div>
+                            <span class="text-sm font-semibold" style="color: var(--text);">100% Confidential</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--bg); border: 2px solid var(--card-border);">
+                                <i data-lucide="handshake" class="w-5 h-5" style="color: var(--primary);"></i>
+                            </div>
+                            <span class="text-sm font-semibold" style="color: var(--text);">Trusted Deals</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 flex items-center justify-center" style="background: var(--bg); border: 2px solid var(--card-border);">
+                                <i data-lucide="headphones" class="w-5 h-5" style="color: var(--primary);"></i>
+                            </div>
+                            <span class="text-sm font-semibold" style="color: var(--text);">24/7 Support</span>
+                        </div>
+                    </div>
+                    <button class="btn-luxury" onclick="scrollToSection('contact')">SCHEDULE A MEETING</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-24" style="background: var(--bg);">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 section-hidden">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase" style="color: var(--primary);">What We Offer</span>
+                <h2 class="text-3xl md:text-5xl font-black mt-4 mb-6 tracking-tight" style="color: var(--text);">Our Services</h2>
+                <div class="w-20 h-1 mx-auto" style="background: linear-gradient(90deg, var(--primary), var(--accent));"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="block-card p-8 section-hidden">
+                    <div class="w-14 h-14 flex items-center justify-center mb-6" style="background: var(--bg-secondary); border: 2px solid var(--card-border);">
+                        <i data-lucide="home" class="w-7 h-7" style="color: var(--primary);"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4" style="color: var(--text);">Property Buying</h3>
+                    <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">Find your perfect luxury property with our expert guidance. We access exclusive off-market listings you won't find anywhere else.</p>
+                </div>
+
+                <div class="block-card p-8 section-hidden" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 flex items-center justify-center mb-6" style="background: var(--bg-secondary); border: 2px solid var(--card-border);">
+                        <i data-lucide="trending-up" class="w-7 h-7" style="color: var(--primary);"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4" style="color: var(--text);">Property Selling</h3>
+                    <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">Maximize your property's value with our strategic marketing approach and access to our network of premium buyers.</p>
+                </div>
+
+                <div class="block-card p-8 section-hidden" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 flex items-center justify-center mb-6" style="background: var(--bg-secondary); border: 2px solid var(--card-border);">
+                        <i data-lucide="bar-chart-3" class="w-7 h-7" style="color: var(--primary);"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4" style="color: var(--text);">Investment Advisory</h3>
+                    <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">Data-driven investment strategies tailored to maximize your returns in Pakistan's dynamic real estate market.</p>
+                </div>
+
+                <div class="block-card p-8 section-hidden">
+                    <div class="w-14 h-14 flex items-center justify-center mb-6" style="background: var(--bg-secondary); border: 2px solid var(--card-border);">
+                        <i data-lucide="building-2" class="w-7 h-7" style="color: var(--primary);"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4" style="color: var(--text);">Property Management</h3>
+                    <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">Complete property management solutions including tenant screening, maintenance, and financial reporting.</p>
+                </div>
+
+                <div class="block-card p-8 section-hidden" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 flex items-center justify-center mb-6" style="background: var(--bg-secondary); border: 2px solid var(--card-border);">
+                        <i data-lucide="scale" class="w-7 h-7" style="color: var(--primary);"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4" style="color: var(--text);">Legal Assistance</h3>
+                    <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">End-to-end legal support for smooth, transparent property transactions with complete documentation.</p>
+                </div>
+
+                <div class="block-card p-8 section-hidden" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 flex items-center justify-center mb-6" style="background: var(--bg-secondary); border: 2px solid var(--card-border);">
+                        <i data-lucide="compass" class="w-7 h-7" style="color: var(--primary);"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4" style="color: var(--text);">Site Visits</h3>
+                    <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">Personalized VIP site visits with our dedicated agents who know every detail about the property and its surroundings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="py-24 relative" style="background: var(--bg-secondary);">
+        <div class="absolute inset-0 grid-pattern"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 section-hidden">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase" style="color: var(--primary);">Visual Tour</span>
+                <h2 class="text-3xl md:text-5xl font-black mt-4 mb-6 tracking-tight" style="color: var(--text);">Property Gallery</h2>
+                <div class="w-20 h-1 mx-auto" style="background: linear-gradient(90deg, var(--primary), var(--accent));"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="overflow-hidden border-2 col-span-2 row-span-2 section-hidden shine-effect" style="border-color: var(--card-border);">
+                    <img src="https://i.pinimg.com/1200x/a1/e3/cc/a1e3cca7ab56464731c9c2958ef3ed90.jpg" alt="Gallery 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-pointer" onclick="openLightbox(this.src)">
+                </div>
+                <div class="overflow-hidden border-2 section-hidden shine-effect" style="border-color: var(--card-border); transition-delay: 0.05s;">
+                    <img src="https://i.pinimg.com/1200x/e6/31/68/e6316840a271261b1708888a6d293aad.jpg" alt="Gallery 2" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-700 cursor-pointer" onclick="openLightbox(this.src)">
+                </div>
+                <div class="overflow-hidden border-2 section-hidden shine-effect" style="border-color: var(--card-border); transition-delay: 0.1s;">
+                    <img src="https://i.pinimg.com/736x/26/2b/a5/262ba5a2e8446a5b0ae657d4c99773d0.jpg" alt="Gallery 3" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-700 cursor-pointer" onclick="openLightbox(this.src)">
+                </div>
+                <div class="overflow-hidden border-2 section-hidden shine-effect" style="border-color: var(--card-border); transition-delay: 0.15s;">
+                    <img src="https://i.pinimg.com/736x/3b/5d/f0/3b5df0a3bf88edd2fa44cc9f05380699.jpg" alt="Gallery 4" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-700 cursor-pointer" onclick="openLightbox(this.src)">
+                </div>
+                <div class="overflow-hidden border-2 section-hidden shine-effect" style="border-color: var(--card-border); transition-delay: 0.2s;">
+                    <img src="https://i.pinimg.com/736x/a8/96/0c/a8960ce405ea9ef18ad01a6a40c81fdb.jpg" alt="Gallery 5" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-700 cursor-pointer" onclick="openLightbox(this.src)">
+                </div>
+                <div class="overflow-hidden border-2 section-hidden shine-effect" style="border-color: var(--card-border); transition-delay: 0.25s;">
+                    <img src="https://i.pinimg.com/1200x/73/66/bc/7366bc0ad30ddf69299039c13b9737f4.jpg" alt="Gallery 6" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-700 cursor-pointer" onclick="openLightbox(this.src)">
+                </div>
+                <div class="overflow-hidden border-2 section-hidden shine-effect" style="border-color: var(--card-border); transition-delay: 0.3s;">
+                    <img src="https://i.pinimg.com/1200x/fc/82/bf/fc82bfd0e4375169b63f7fc08690922d.jpg" alt="Gallery 7" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-700 cursor-pointer" onclick="openLightbox(this.src)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4" style="display: none; cursor: zoom-out;" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="Lightbox" class="max-w-full max-h-full object-contain">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white/70 hover:text-white transition-colors">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+    </div>
+
+    <!-- CTA SECTION -->
+    <section class="py-24 relative overflow-hidden" style="background: var(--bg);">
+        <div class="absolute inset-0 hero-bg"></div>
+        <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(26, 86, 219, 0.92), rgba(15, 23, 42, 0.92));"></div>
+        <div class="absolute inset-0 grid-pattern" style="opacity: 0.1;"></div>
+        <div class="absolute top-10 left-10 w-40 h-40 border-2 border-white/10 hidden lg:block"></div>
+        <div class="absolute bottom-10 right-10 w-60 h-60 border-2 border-white/10 hidden lg:block"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10 section-hidden">
+            <span class="text-blue-300 text-xs font-semibold tracking-[0.3em] uppercase">Ready to Begin?</span>
+            <h2 class="text-3xl md:text-5xl font-black text-white mt-4 mb-6 tracking-tight">Let's Find Your Perfect Property</h2>
+            <p class="text-white/70 text-lg mb-10 max-w-2xl mx-auto">Whether you're buying, selling, or investing — our team is ready to provide you with a confidential, premium experience.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://wa.me/923056537766" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 bg-green-500 hover:bg-green-600 text-white font-semibold text-sm tracking-wider uppercase transition-all hover:translate-y-[-2px] hover:shadow-lg">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    WhatsApp Now
+                </a>
+                <a href="tel:+923056537766" class="inline-flex items-center gap-3 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm tracking-wider uppercase border-2 border-white/20 transition-all hover:translate-y-[-2px] hover:shadow-lg">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    Call Us Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24" style="background: var(--bg-secondary);">
+        <div class="absolute inset-0 grid-pattern"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 section-hidden">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase" style="color: var(--primary);">Get In Touch</span>
+                <h2 class="text-3xl md:text-5xl font-black mt-4 mb-6 tracking-tight" style="color: var(--text);">Contact Us</h2>
+                <div class="w-20 h-1 mx-auto" style="background: linear-gradient(90deg, var(--primary), var(--accent));"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="section-hidden">
+                    <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-semibold tracking-[0.2em] uppercase mb-2" style="color: var(--text-secondary);">Full Name</label>
+                                <input type="text" required placeholder="Your Name" class="w-full p-4 text-sm font-medium outline-none transition-all" style="background: var(--card-bg); border: 2px solid var(--card-border); color: var(--text);" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--card-border)'">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold tracking-[0.2em] uppercase mb-2" style="color: var(--text-secondary);">Phone Number</label>
+                                <input type="tel" required placeholder="03XX-XXXXXXX" class="w-full p-4 text-sm font-medium outline-none transition-all" style="background: var(--card-bg); border: 2px solid var(--card-border); color: var(--text);" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--card-border)'">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold tracking-[0.2em] uppercase mb-2" style="color: var(--text-secondary);">Email Address</label>
+                            <input type="email" placeholder="your@email.com" class="w-full p-4 text-sm font-medium outline-none transition-all" style="background: var(--card-bg); border: 2px solid var(--card-border); color: var(--text);" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--card-border)'">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold tracking-[0.2em] uppercase mb-2" style="color: var(--text-secondary);">Interested In</label>
+                            <select class="w-full p-4 text-sm font-medium outline-none transition-all" style="background: var(--card-bg); border: 2px solid var(--card-border); color: var(--text);" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--card-border)'">
+                                <option>Buying Property</option>
+                                <option>Selling Property</option>
+                                <option>Investment Advisory</option>
+                                <option>Property Management</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold tracking-[0.2em] uppercase mb-2" style="color: var(--text-secondary);">Message</label>
+                            <textarea rows="4" placeholder="Tell us about your requirements..." class="w-full p-4 text-sm font-medium outline-none transition-all resize-none" style="background: var(--card-bg); border: 2px solid var(--card-border); color: var(--text);" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" required id="confidential" class="mt-1 w-4 h-4 accent-blue-600">
+                            <label for="confidential" class="text-xs leading-relaxed" style="color: var(--text-secondary);">I agree that all information provided is confidential and will be used solely for property consultation purposes. <strong style="color: var(--primary);">Your privacy is guaranteed.</strong></label>
+                        </div>
+                        <button type="submit" class="btn-luxury w-full">SEND INQUIRY — CONFIDENTIAL</button>
+                    </form>
+                </div>
+
+                <div class="section-hidden" style="transition-delay: 0.2s;">
+                    <div class="space-y-6">
+                        <div class="block-card p-6 flex items-start gap-4">
+                            <div class="w-12 h-12 flex items-center justify-center flex-shrink-0" style="background: var(--bg-secondary); border: 2px solid var(--card-border);">
+                                <i data-lucide="phone" class="w-6 h-6" style="color: var(--primary);"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1" style="color: var(--text);">Call Us</h4>
+                                <a href="tel:+923056537766" class="text-sm hover:underline" style="color: var(--primary);">0305-6537766</a>
+                            </div>
+                        </div>
+
+                        <div class="block-card p-6 flex items-start gap-4">
+                            <div class="w-12 h-12 flex items-center justify-center flex-shrink-0" style="background: var(--bg-secondary); border: 2px solid var(--card-border);">
+                                <svg class="w-6 h-6" style="color: var(--primary);" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1" style="color: var(--text);">WhatsApp</h4>
+                                <a href="https://wa.me/923056537766" target="_blank" class="text-sm hover:underline" style="color: var(--primary);">0305-6537766</a>
+                            </div>
+                        </div>
+
+                        <div class="block-card p-6 flex items-start gap-4">
+                            <div class="w-12 h-12 flex items-center justify-center flex-shrink-0" style="background: var(--bg-secondary); border: 2px solid var(--card-border);">
+                                <i data-lucide="map-pin" class="w-6 h-6" style="color: var(--primary);"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1" style="color: var(--text);">Office Location</h4>
+                                <p class="text-sm" style="color: var(--text-secondary);">Main Boulevard, DHA Phase 6, Lahore, Pakistan</p>
+                            </div>
+                        </div>
+
+                        <div class="block-card p-6 flex items-start gap-4">
+                            <div class="w-12 h-12 flex items-center justify-center flex-shrink-0" style="background: var(--bg-secondary); border: 2px solid var(--card-border);">
+                                <i data-lucide="clock" class="w-6 h-6" style="color: var(--primary);"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1" style="color: var(--text);">Working Hours</h4>
+                                <p class="text-sm" style="color: var(--text-secondary);">Monday - Saturday: 9:00 AM - 8:00 PM<br>Sunday: By Appointment Only</p>
+                            </div>
+                        </div>
+
+                        <!-- Map Button -->
+                        <a href="https://maps.google.com/?q=DHA+Phase+6+Lahore+Pakistan" target="_blank" class="block-card p-6 flex items-center gap-4 cursor-pointer group">
+                            <div class="w-12 h-12 flex items-center justify-center flex-shrink-0 bg-red-500 group-hover:bg-red-600 transition-colors">
+                                <i data-lucide="map" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold mb-1" style="color: var(--text);">View on Google Maps</h4>
+                                <p class="text-sm" style="color: var(--text-secondary);">Get directions to our office</p>
+                            </div>
+                            <i data-lucide="external-link" class="w-5 h-5" style="color: var(--text-secondary);"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFIDENTIAL FOOTER BAR -->
+    <div class="confidential-bar py-2">
+        <p class="text-center text-xs font-medium tracking-wider">🔒 ALL CLIENT INFORMATION IS KEPT STRICTLY CONFIDENTIAL — PROPERTY © 2024 — PRIVACY GUARANTEED</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="py-16" style="background: var(--bg);">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
+                            <span class="text-white font-black text-lg">P</span>
+                        </div>
+                        <span class="font-bold text-xl tracking-wider" style="color: var(--text);">PROPERTY</span>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6" style="color: var(--text-secondary);">Pakistan's premier luxury real estate firm. Where every deal is handled with absolute confidentiality and professionalism.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 flex items-center justify-center transition-all hover:scale-110" style="background: var(--bg-secondary); border: 2px solid var(--card-border); color: var(--text-secondary);">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center transition-all hover:scale-110" style="background: var(--bg-secondary); border: 2px solid var(--card-border); color: var(--text-secondary);">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center transition-all hover:scale-110" style="background: var(--bg-secondary); border: 2px solid var(--card-border); color: var(--text-secondary);">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://wa.me/923056537766" target="_blank" class="w-10 h-10 flex items-center justify-center transition-all hover:scale-110" style="background: var(--bg-secondary); border: 2px solid var(--card-border); color: var(--text-secondary);">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm tracking-[0.15em] uppercase mb-6" style="color: var(--text);">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-sm hover:underline transition-colors" style="color: var(--text-secondary);">Home</a></li>
+                        <li><a href="#properties" class="text-sm hover:underline transition-colors" style="color: var(--text-secondary);">Properties</a></li>
+                        <li><a href="#about" class="text-sm hover:underline transition-colors" style="color: var(--text-secondary);">About Us</a></li>
+                        <li><a href="#services" class="text-sm hover:underline transition-colors" style="color: var(--text-secondary);">Services</a></li>
+                        <li><a href="#contact" class="text-sm hover:underline transition-colors" style="color: var(--text-secondary);">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm tracking-[0.15em] uppercase mb-6" style="color: var(--text);">Locations</h4>
+                    <ul class="space-y-3">
+                        <li><span class="text-sm" style="color: var(--text-secondary);">DHA Lahore</span></li>
+                        <li><span class="text-sm" style="color: var(--text-secondary);">Bahria Town Islamabad</span></li>
+                        <li><span class="text-sm" style="color: var(--text-secondary);">Clifton Karachi</span></li>
+                        <li><span class="text-sm" style="color: var(--text-secondary);">Gulberg Lahore</span></li>
+                        <li><span class="text-sm" style="color: var(--text-secondary);">F-Sectors Islamabad</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm tracking-[0.15em] uppercase mb-6" style="color: var(--text);">Confidential Line</h4>
+                    <p class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);">For discrete property inquiries, reach us directly:</p>
+                    <a href="tel:+923056537766" class="flex items-center gap-2 mb-3 font-semibold" style="color: var(--primary);">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        0305-6537766
+                    </a>
+                    <a href="https://wa.me/923056537766" target="_blank" class="flex items-center gap-2 font-semibold" style="color: var(--primary);">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8" style="border-top: 2px solid var(--card-border);">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-xs" style="color: var(--text-secondary);">© 2024 PROPERTY. All rights reserved. All dealings are confidential.</p>
+                    <p class="text-xs flex items-center gap-1" style="color: var(--text-secondary);">
+                        <i data-lucide="shield" class="w-3 h-3" style="color: var(--primary);"></i>
+                        Your Privacy. Our Priority.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING BUTTONS -->
+    <a href="https://maps.google.com/?q=DHA+Phase+6+Lahore+Pakistan" target="_blank" class="floating-btn map-btn" title="Google Maps Location">
+        <i data-lucide="map-pin" class="w-6 h-6 text-white"></i>
+    </a>
+
+    <a href="tel:+923056537766" class="floating-btn call-btn" title="Call Us">
+        <i data-lucide="phone" class="w-6 h-6 text-white"></i>
+    </a>
+
+    <a href="https://wa.me/923056537766" target="_blank" class="floating-btn whatsapp-btn" title="WhatsApp" style="animation: pulse-glow 2s ease-in-out infinite;">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- THEME TOGGLE -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme" id="themeBtn">
+        <i data-lucide="moon" class="w-5 h-5" id="themeIcon"></i>
+    </button>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast">
+        <div class="flex items-center gap-3">
+            <i data-lucide="check-circle" class="w-5 h-5" style="color: var(--primary);"></i>
+            <span class="text-sm font-semibold" style="color: var(--text);" id="toastMsg">Message sent!</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            updateThemeIcon(next);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('themeIcon');
+            icon.setAttribute('data-lucide', theme === 'light' ? 'moon' : 'sun');
+            lucide.createIcons();
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('nav-scrolled');
+                navbar.querySelectorAll('a:not(.flex)').forEach(a => {
+                    a.style.color = 'var(--text)';
+                });
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.querySelectorAll('a:not(.flex)').forEach(a => {
+                    a.style.color = 'rgba(255,255,255,0.9)';
+                });
+            }
+        });
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        // Smooth Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('section-hidden');
+                    entry.target.classList.add('section-visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.section-hidden').forEach(el => observer.observe(el));
+
+        // Lightbox
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Toast notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Form Submit
+        function handleSubmit(e) {
+            e.preventDefault();
+            showToast('Your inquiry has been sent confidentially!');
+            e.target.reset();
+        }
+
+        // Smooth anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
